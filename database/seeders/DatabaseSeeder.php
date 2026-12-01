@@ -18,7 +18,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             CriteriaSeeder::class,
-            DocumentSeeder::class,
             AdminUserSeeder::class,
         ]);
     }

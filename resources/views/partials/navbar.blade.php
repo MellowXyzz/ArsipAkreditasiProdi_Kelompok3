@@ -9,20 +9,16 @@
     <div class="mx-auto flex min-h-[76px] w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
 
         {{-- BRAND --}}
-        <a href="{{ route('home') }}"
-           class="group flex shrink-0 items-center gap-3">
+        <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-3">
 
-            <span class="grid h-10 w-10 place-items-center rounded-full border border-cyan-300/80 bg-cyan-300/10 text-sm italic text-cyan-200 transition duration-300 group-hover:border-pink-300 group-hover:text-pink-300">
-                SI
-            </span>
+            <img src="{{ asset('images/logo-.png') }}"
+                alt="Logo Prodi Sistem Informasi"
+                class="h-10 w-10 object-contain transition duration-300">
 
             <span class="flex flex-col leading-tight">
-                <strong class="font-serif text-lg tracking-wide text-white">
-                    ARSIP
-                </strong>
-
+                <strong class="font-serif text-lg tracking-wide text-white">SISTEM INFORMASI</strong>
                 <small class="mt-1 font-mono text-[9px] tracking-[.18em] text-cyan-200">
-                    AKREDITASI · UTM
+                    AKREDITASI · Universitas Trunojoyo Madura
                 </small>
             </span>
         </a>
