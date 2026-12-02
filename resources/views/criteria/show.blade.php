@@ -3,6 +3,9 @@
 @section('content')
 <div class="mx-auto max-w-6xl px-6 pt-12">
 
+  {{-- TOMBOL KEMBALI --}}
+  <x-back-button :href="route('criteria.index')" label="Kembali ke Daftar Kriteria" class="mb-8" />
+
   <p class="font-mono text-sm text-muted">
     <a href="{{ route('criteria.index') }}" class="underline underline-offset-4 hover:text-clay">Kriteria</a> / {{ str_pad($criterion->number, 2, '0', STR_PAD_LEFT) }}
   </p>

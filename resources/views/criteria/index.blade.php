@@ -15,6 +15,9 @@
 
   <div class="mx-auto max-w-6xl px-6 pb-20 pt-28">
 
+    {{-- TOMBOL KEMBALI --}}
+    <x-back-button :href="route('home')" label="Kembali ke Beranda" class="mb-8" />
+
     {{-- HEADER --}}
     <div class="mb-12 max-w-3xl">
       <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan-200">

@@ -2,6 +2,8 @@
 @section('title', 'Masuk Admin')
 @section('content')
 <section class="mx-auto max-w-xl px-6 py-16 md:py-24">
+  <x-back-button :href="route('home')" label="Kembali ke Beranda" class="mb-10" />
+
   <p class="font-mono text-sm uppercase tracking-widest text-forest">Area terbatas</p>
   <h1 class="mt-4 font-serif text-4xl font-semibold text-midnight md:text-5xl">Masuk Admin</h1>
   <p class="mt-4 leading-relaxed text-muted">Gunakan akun admin untuk mengelola arsip dokumen akreditasi.</p>

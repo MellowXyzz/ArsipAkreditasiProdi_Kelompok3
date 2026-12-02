@@ -13,6 +13,11 @@
 
     <div class="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-8 lg:px-12">
 
+        {{-- TOMBOL KEMBALI --}}
+        <x-back-button :href="route('criteria.show', $document->criterion)"
+                       :label="'Kembali ke Kriteria '.str_pad($document->criterion->number, 2, '0', STR_PAD_LEFT)"
+                       class="mb-8" />
+
         {{-- BREADCRUMB --}}
         <p class="font-mono text-[10px] uppercase tracking-[.2em] text-cyan-200">
             <a href="{{ route('criteria.show', $document->criterion) }}"

@@ -17,12 +17,9 @@
         <div class="flex flex-wrap items-end justify-between gap-5 border-b border-cyan-300/40 pb-8">
 
             <div>
-                <a href="{{ route('admin.index') }}"
-                   class="font-mono text-[10px] uppercase tracking-[.2em] text-cyan-200 underline underline-offset-4 transition hover:text-pink-300">
-                    ← Panel Admin
-                </a>
+                <x-back-button :href="route('admin.index')" label="Kembali ke Panel Admin" />
 
-                <h1 class="mt-4 font-serif text-4xl font-normal tracking-tight text-white sm:text-5xl">
+                <h1 class="mt-6 font-serif text-4xl font-normal tracking-tight text-white sm:text-5xl">
                     Kelola <span class="italic text-pink-300">Dokumen</span>
                 </h1>
 
