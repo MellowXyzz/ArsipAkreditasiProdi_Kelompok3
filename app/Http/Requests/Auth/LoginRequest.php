@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Rules\Recaptcha;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -30,6 +31,17 @@ class LoginRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
+            'g-recaptcha-response' => ['required', new Recaptcha],
+        ];
+    }
+
+    /**
+     * Pesan error kustom.
+     */
+    public function messages(): array
+    {
+        return [
+            'g-recaptcha-response.required' => 'Centang "Saya bukan robot" terlebih dahulu.',
         ];
     }
 
