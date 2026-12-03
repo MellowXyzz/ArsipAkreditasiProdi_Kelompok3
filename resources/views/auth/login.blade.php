@@ -25,7 +25,7 @@
                         x-on:click="visible = ! visible"
                         x-bind:aria-pressed="visible.toString()"
                         x-text="visible ? 'Sembunyikan' : 'Lihat'"
-                        class="absolute inset-y-0 end-3 my-auto h-10 px-2 font-mono text-[10px] uppercase tracking-wider text-cyan-200 transition hover:text-pink-200 focus:outline-none focus:ring-2 focus:ring-cyan-300">
+                        class="absolute inset-y-0 end-3 my-auto h-10 px-2 font-mono text-[10px] uppercase tracking-wider text-[#0870E0] transition hover:text-[#0A4FA8] focus:outline-none focus:ring-2 focus:ring-[#0870E0]">
                 </button>
             </div>
 
@@ -35,20 +35,20 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="border-white/30 bg-white/10 text-cyan-200 shadow-sm focus:ring-cyan-300" name="remember">
-                <span class="ms-2 text-sm text-blue-100/75">{{ __('Remember me') }}</span>
+                <input id="remember_me" type="checkbox" class="border-[#484848]/40 bg-white text-[#0870E0] shadow-sm focus:ring-[#0870E0]" name="remember">
+                <span class="ms-2 text-sm text-[#484848]">{{ __('Remember me') }}</span>
             </label>
         </div>
 
         <!-- reCAPTCHA: Saya bukan robot -->
         <div class="mt-4">
-            <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}" data-theme="dark"></div>
+            <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}" data-theme="light"></div>
             <x-input-error :messages="$errors->get('g-recaptcha-response')" class="mt-2" />
         </div>
 
         <div class="flex items-center justify-end mt-4">
             @if (Route::has('password.request'))
-                <a class="text-sm text-cyan-200 underline hover:text-pink-200 focus:outline-none focus:ring-2 focus:ring-cyan-300" href="{{ route('password.request') }}">
+                <a class="text-sm text-[#0870E0] underline hover:text-[#0A4FA8] focus:outline-none focus:ring-2 focus:ring-[#0870E0]" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif

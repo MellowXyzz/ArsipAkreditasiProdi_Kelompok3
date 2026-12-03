@@ -1,50 +1,63 @@
-@extends('layouts.site')
-@section('title', 'Masuk Admin')
-@section('content')
-<section class="mx-auto max-w-xl px-6 py-12 md:py-20">
-  <x-back-button :href="route('home')" label="Kembali ke Beranda" class="mb-8" />
+<x-guest-layout>
+    <!-- Session Status -->
+    <x-auth-session-status class="mb-4" :status="session('status')" />
 
-  <div class="border border-cyan-300/30 bg-[#0b1e49]/85 p-6 shadow-2xl shadow-blue-950/30 backdrop-blur-md sm:p-9">
-    <p class="font-mono text-[10px] uppercase tracking-[.2em] text-cyan-200">Area terbatas / UTM</p>
-    <h1 class="mt-4 font-serif text-4xl font-normal text-white md:text-5xl">Masuk Admin</h1>
-    <p class="mt-4 leading-relaxed text-blue-100/75">Gunakan akun admin untuk mengelola arsip dokumen akreditasi.</p>
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
 
-  <form method="POST" action="{{ route('admin.login.store') }}" class="mt-8 border-t border-cyan-200/25 pt-6">
-    @csrf
-    @if ($errors->any())
-      <div class="mb-6 border-l-2 border-pink-200 bg-pink-200/10 px-4 py-3 text-sm text-pink-100" role="alert">
-        {{ $errors->first() }}
-      </div>
-    @endif
-    <label for="email" class="block font-mono text-[10px] uppercase tracking-widest text-cyan-100">Email</label>
-    <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username"
-      class="mt-2 min-h-12 w-full border border-white/20 bg-white/10 px-4 text-white placeholder:text-blue-100/50 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/20">
+        <!-- Email Address -->
+        <div>
+            <x-input-label for="email" :value="__('Email')" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
 
-    <label for="password" class="mt-6 block font-mono text-[10px] uppercase tracking-widest text-cyan-100">Kata sandi</label>
-    <div x-data="{ visible: false }" class="relative mt-2">
-      <input id="password" name="password" x-bind:type="visible ? 'text' : 'password'" required autocomplete="current-password"
-        class="min-h-12 w-full border border-white/20 bg-white/10 px-4 pe-24 text-white focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/20">
-      <button type="button" x-on:click="visible = ! visible" x-bind:aria-pressed="visible.toString()"
-        x-text="visible ? 'Sembunyikan' : 'Lihat'"
-        class="absolute inset-y-0 end-3 my-auto h-10 px-2 font-mono text-[10px] uppercase tracking-wider text-cyan-200 transition hover:text-pink-200 focus:outline-none focus:ring-2 focus:ring-cyan-300">
-      </button>
-    </div>
+        <!-- Password -->
+        <div class="mt-4">
+            <x-input-label for="password" :value="__('Password')" />
 
-    <label class="mt-5 flex items-center gap-3 text-sm text-blue-100/75">
-      <input type="checkbox" name="remember" value="1" class="size-4 border-white/30 bg-white/10 text-cyan-200 focus:ring-cyan-300">
-      Ingat saya
-    </label>
+            <div x-data="{ visible: false }" class="relative mt-1">
+                <x-text-input id="password" class="block w-full pe-24"
+                                x-bind:type="visible ? 'text' : 'password'"
+                                name="password"
+                                required autocomplete="current-password" />
+                <button type="button"
+                        x-on:click="visible = ! visible"
+                        x-bind:aria-pressed="visible.toString()"
+                        x-text="visible ? 'Sembunyikan' : 'Lihat'"
+                        class="absolute inset-y-0 end-3 my-auto h-10 px-2 font-mono text-[10px] uppercase tracking-wider text-[#0870E0] transition hover:text-[#0A4FA8] focus:outline-none focus:ring-2 focus:ring-[#0870E0]">
+                </button>
+            </div>
 
-    <div class="mt-6 flex justify-center">
-      <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}" data-theme="dark"></div>
-    </div>
-    @error('g-recaptcha-response')
-      <p class="mt-3 text-center text-sm text-pink-200" role="alert">{{ $message }}</p>
-    @enderror
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        </div>
 
-    <button class="mt-7 min-h-12 w-full border border-cyan-200 bg-cyan-200 px-6 font-mono text-[10px] uppercase tracking-wider text-[#08132f] transition-colors hover:border-pink-200 hover:bg-pink-200">Masuk</button>
-  </form>
-  </div>
-</section>
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-@endsection
+        <!-- Remember Me -->
+        <div class="block mt-4">
+            <label for="remember_me" class="inline-flex items-center">
+                <input id="remember_me" type="checkbox" class="border-[#484848]/40 bg-white text-[#0870E0] shadow-sm focus:ring-[#0870E0]" name="remember">
+                <span class="ms-2 text-sm text-[#484848]">{{ __('Remember me') }}</span>
+            </label>
+        </div>
+
+        <!-- reCAPTCHA: Saya bukan robot -->
+        <div class="mt-4">
+            <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}" data-theme="light"></div>
+            <x-input-error :messages="$errors->get('g-recaptcha-response')" class="mt-2" />
+        </div>
+
+        <div class="flex items-center justify-end mt-4">
+            @if (Route::has('password.request'))
+                <a class="text-sm text-[#0870E0] underline hover:text-[#0A4FA8] focus:outline-none focus:ring-2 focus:ring-[#0870E0]" href="{{ route('password.request') }}">
+                    {{ __('Forgot your password?') }}
+                </a>
+            @endif
+
+            <x-primary-button class="ms-3">
+                {{ __('Log in') }}
+            </x-primary-button>
+        </div>
+    </form>
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</x-guest-layout>
