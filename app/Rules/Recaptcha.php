@@ -4,27 +4,40 @@ namespace App\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 
 class Recaptcha implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        try {
-            $response = Http::asForm()->timeout(10)->post(
-                'https://www.google.com/recaptcha/api/siteverify',
-                [
-                    'secret'   => config('services.recaptcha.secret'),
-                    'response' => $value,
-                    'remoteip' => request()->ip(),
-                ]
-            );
+        $secret = config('services.recaptcha.secret');
 
-            if (! $response->json('success')) {
-                $fail('Verifikasi "Saya bukan robot" gagal. Silakan coba lagi.');
-            }
-        } catch (\Throwable $e) {
+        if (! is_string($secret) || $secret === '') {
+            $fail('Konfigurasi captcha belum lengkap. Hubungi administrator.');
+
+            return;
+        }
+
+        try {
+            $response = Http::asForm()
+                ->connectTimeout(3)
+                ->timeout(8)
+                ->post(
+                    'https://www.google.com/recaptcha/api/siteverify',
+                    [
+                        'secret' => $secret,
+                        'response' => $value,
+                    ]
+                );
+        } catch (ConnectionException) {
             $fail('Verifikasi tidak dapat diproses. Coba lagi nanti.');
+
+            return;
+        }
+
+        if (! $response->successful() || $response->json('success') !== true) {
+            $fail('Verifikasi "Saya bukan robot" gagal. Silakan coba lagi.');
         }
     }
 }

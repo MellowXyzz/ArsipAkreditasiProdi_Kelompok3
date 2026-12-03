@@ -93,7 +93,7 @@
 
     {{-- Profil lulusan --}}
     <section class="mt-12 grid gap-6 md:grid-cols-[180px_1fr]">
-      <h2 class="font-mono text-xs uppercase tracking-widest text-blue-800">
+      <h2 class="font-mono text-xs uppercase tracking-widest text-cyan-200">
         Profil Lulusan
       </h2>
 

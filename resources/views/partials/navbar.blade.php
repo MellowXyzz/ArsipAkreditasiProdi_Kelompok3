@@ -6,16 +6,16 @@
 
 <header class="fixed inset-x-0 top-0 z-[9999] m-0 w-full border-b border-cyan-300/30 bg-gradient-to-r from-[#08132f] via-[#0b1e49] to-[#155ca8] shadow-lg shadow-blue-950/30 backdrop-blur-md">
 
-    <div class="mx-auto flex min-h-[76px] w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
+    <div class="mx-auto flex min-h-[76px] w-full max-w-7xl min-w-0 flex-col items-stretch justify-center gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-0 lg:px-12">
 
         {{-- BRAND --}}
-        <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-3">
+        <a href="{{ route('home') }}" class="group flex max-w-full min-w-0 shrink-0 items-center gap-3">
 
             <img src="{{ asset('images/logo-.png') }}"
                 alt="Logo Prodi Sistem Informasi"
                 class="h-10 w-10 object-contain transition duration-300">
 
-            <span class="flex flex-col leading-tight">
+            <span class="flex min-w-0 flex-col leading-tight">
                 <strong class="font-serif text-lg tracking-wide text-white">SISTEM INFORMASI</strong>
                 <small class="mt-1 font-mono text-[9px] tracking-[.18em] text-cyan-200">
                     AKREDITASI · Universitas Trunojoyo Madura
@@ -24,7 +24,7 @@
         </a>
 
         {{-- NAVIGATION --}}
-        <nav class="flex flex-wrap items-center justify-end gap-x-5 gap-y-3 sm:gap-x-8">
+        <nav class="flex max-w-full min-w-0 flex-wrap items-center justify-start gap-x-4 gap-y-2 sm:justify-end sm:gap-x-8">
 
             <a href="{{ route('home') }}"
                class="font-mono text-[10px] uppercase tracking-wider transition-colors duration-300 {{ $link(request()->routeIs('home')) }}">
@@ -40,6 +40,13 @@
                class="font-mono text-[10px] uppercase tracking-wider transition-colors duration-300 {{ $link(request()->routeIs('criteria.*', 'documents.*')) }}">
                 Kriteria
             </a>
+
+            @guest
+                <a href="{{ route('login') }}"
+                   class="font-mono text-[10px] uppercase tracking-wider transition-colors duration-300 {{ $link(request()->routeIs('login')) }}">
+                    Masuk
+                </a>
+            @endguest
 
             {{-- ADMIN --}}
             @if (auth()->user()?->is_admin)

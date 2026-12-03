@@ -1,17 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
+        <div>
+            <p class="font-mono text-[9px] uppercase tracking-[.2em] text-cyan-200">Portal Akun / UTM</p>
+            <h1 class="mt-2 font-serif text-3xl font-normal text-white">
+                {{ __('Dashboard') }}
+            </h1>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
+    <div class="mx-auto max-w-5xl">
+        <section class="border border-cyan-300/30 bg-[#0b1e49]/80 p-6 shadow-xl shadow-blue-950/20 backdrop-blur-md sm:p-8">
+                <div class="font-sans text-blue-50">
                     {{ __("You're logged in!") }}
                 </div>
-            </div>
-        </div>
+        </section>
     </div>
 </x-app-layout>
