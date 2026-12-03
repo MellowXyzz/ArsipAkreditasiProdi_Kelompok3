@@ -15,6 +15,9 @@
 
   <div class="mx-auto max-w-6xl px-6 pb-16 pt-24">
 
+    {{-- TOMBOL KEMBALI --}}
+    <x-back-button :href="route('home')" label="Kembali ke Beranda" class="mb-8" />
+
     {{-- HEADER --}}
     <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan-200">
       Profil Program Studi

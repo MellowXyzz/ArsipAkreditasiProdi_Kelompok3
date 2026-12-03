@@ -16,10 +16,7 @@
   <div class="mx-auto max-w-4xl px-6 pb-20 pt-18">
 
     {{-- HEADER --}}
-    <a href="{{ route('admin.documents.index') }}"
-       class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-200 transition hover:text-pink-200">
-      <span>←</span> Kembali ke dokumen
-    </a>
+    <x-back-button :href="route('admin.documents.index')" label="Kembali ke Kelola Dokumen" />
 
     <div class="mt-6">
       <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan-200">

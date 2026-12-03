@@ -13,6 +13,9 @@
 
     <div class="relative z-10 mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 lg:px-12">
 
+        {{-- TOMBOL KEMBALI --}}
+        <x-back-button :href="route('home')" label="Kembali ke Beranda" class="mb-8" />
+
         {{-- HEADER ADMIN --}}
         <div class="flex flex-wrap items-center justify-between gap-6 border-b border-cyan-300/40 pb-8">
 
