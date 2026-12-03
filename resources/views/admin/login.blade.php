@@ -21,8 +21,14 @@
       class="mt-2 min-h-12 w-full border border-white/20 bg-white/10 px-4 text-white placeholder:text-blue-100/50 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/20">
 
     <label for="password" class="mt-6 block font-mono text-[10px] uppercase tracking-widest text-cyan-100">Kata sandi</label>
-    <input id="password" name="password" type="password" required autocomplete="current-password"
-      class="mt-2 min-h-12 w-full border border-white/20 bg-white/10 px-4 text-white focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/20">
+    <div x-data="{ visible: false }" class="relative mt-2">
+      <input id="password" name="password" x-bind:type="visible ? 'text' : 'password'" required autocomplete="current-password"
+        class="min-h-12 w-full border border-white/20 bg-white/10 px-4 pe-24 text-white focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/20">
+      <button type="button" x-on:click="visible = ! visible" x-bind:aria-pressed="visible.toString()"
+        x-text="visible ? 'Sembunyikan' : 'Lihat'"
+        class="absolute inset-y-0 end-3 my-auto h-10 px-2 font-mono text-[10px] uppercase tracking-wider text-cyan-200 transition hover:text-pink-200 focus:outline-none focus:ring-2 focus:ring-cyan-300">
+      </button>
+    </div>
 
     <label class="mt-5 flex items-center gap-3 text-sm text-blue-100/75">
       <input type="checkbox" name="remember" value="1" class="size-4 border-white/30 bg-white/10 text-cyan-200 focus:ring-cyan-300">

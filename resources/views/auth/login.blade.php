@@ -16,10 +16,18 @@
         <div class="mt-4">
             <x-input-label for="password" :value="__('Password')" />
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+            <div x-data="{ visible: false }" class="relative mt-1">
+                <x-text-input id="password" class="block w-full pe-24"
+                                x-bind:type="visible ? 'text' : 'password'"
+                                name="password"
+                                required autocomplete="current-password" />
+                <button type="button"
+                        x-on:click="visible = ! visible"
+                        x-bind:aria-pressed="visible.toString()"
+                        x-text="visible ? 'Sembunyikan' : 'Lihat'"
+                        class="absolute inset-y-0 end-3 my-auto h-10 px-2 font-mono text-[10px] uppercase tracking-wider text-cyan-200 transition hover:text-pink-200 focus:outline-none focus:ring-2 focus:ring-cyan-300">
+                </button>
+            </div>
 
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
