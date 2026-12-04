@@ -19,18 +19,28 @@ class DocumentController extends Controller
     }
 
     public function file(Document $document) // untuk pratinjau (iframe)
-    {
-        $disk = config('filesystems.default'); // 'public' di lokal, 'supabase' di production
+{
+    $disk = config('filesystems.default'); // 'public' di lokal, 'supabase' di production
 
-        if ($disk === 'supabase') {
-            /** @var \Illuminate\Filesystem\FilesystemAdapter $supabase */
-            $supabase = Storage::disk('supabase');
+    if ($disk === 'supabase') {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $supabaseStorage */
+        $supabaseStorage = Storage::disk('supabase');
+        $publicUrl = $supabaseStorage->url($document->file_path);
+        $ext = strtolower(pathinfo($document->file_path, PATHINFO_EXTENSION));
 
-            return redirect()->away($supabase->url($document->file_path));
+        // Render pratinjau Word, Excel, dan PowerPoint di dalam iframe
+        if (in_array($ext, ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'])) {
+            return redirect()->away(
+                'https://view.officeapps.live.com/op/embed.aspx?src=' . urlencode($publicUrl)
+            );
         }
 
-        return response()->file(Storage::disk($disk)->path($document->file_path));
+        // PDF dan gambar ditampilkan langsung oleh browser
+        return redirect()->away($publicUrl);
     }
+
+    return response()->file(Storage::disk($disk)->path($document->file_path));
+}
 
     public function download(Document $document)
     {

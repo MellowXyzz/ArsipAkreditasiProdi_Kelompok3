@@ -31,7 +31,7 @@
 
       <p class="mt-5 max-w-2xl font-serif text-sm leading-7 text-[#484848] md:text-base">
         Berkas yang diizinkan: PDF, Word, Excel, atau PowerPoint.
-        Ukuran maksimal 20 MB.
+        Ukuran maksimal 4,5 MB.
       </p>
     </div>
 
