@@ -10,25 +10,37 @@ use Illuminate\Support\Str;
 class DocumentController extends Controller
 {
     public function show(Document $document)
-{
-    $document->load('criterion', 'uploader');
-    $related = Document::where('criterion_id', $document->criterion_id)
-        ->whereKeyNot($document->id)->latest()->take(5)->get();
+    {
+        $document->load('criterion', 'uploader');
+        $related = Document::where('criterion_id', $document->criterion_id)
+            ->whereKeyNot($document->id)->latest()->take(5)->get();
 
-    return view('documents.show', compact('document', 'related'));
-}
+        return view('documents.show', compact('document', 'related'));
+    }
 
-public function file(Document $document)      // untuk pratinjau (iframe)
-{
-    return response()->file(Storage::disk('public')->path($document->file_path));
-}
+    public function file(Document $document) // untuk pratinjau (iframe)
+    {
+        $disk = config('filesystems.default'); // 'public' di lokal, 'supabase' di production
 
-public function download(Document $document)
-{
-    $ext = pathinfo($document->file_path, PATHINFO_EXTENSION);
-    return response()->download(
-        Storage::disk('public')->path($document->file_path),
-        Str::slug($document->title).'.'.$ext
-    );
-}
+        if ($disk === 'supabase') {
+            /** @var \Illuminate\Filesystem\FilesystemAdapter $supabase */
+            $supabase = Storage::disk('supabase');
+
+            return redirect()->away($supabase->url($document->file_path));
+        }
+
+        return response()->file(Storage::disk($disk)->path($document->file_path));
+    }
+
+    public function download(Document $document)
+    {
+        $disk = config('filesystems.default');
+        $ext = pathinfo($document->file_path, PATHINFO_EXTENSION);
+        $filename = Str::slug($document->title) . '.' . $ext;
+
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $storage */
+        $storage = Storage::disk($disk);
+
+        return $storage->download($document->file_path, $filename);
+    }
 }

@@ -7,6 +7,7 @@ use App\Models\Document;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -50,7 +51,8 @@ class AdminController extends Controller
         $validated = $request->validate($this->documentRules(true));
         $file = $validated['file'];
         unset($validated['file']);
-        $path = $file->store('documents', 'public');
+
+        $path = $this->uploadDocumentFile($file);
 
         Document::create([
             ...$validated,
@@ -78,14 +80,14 @@ class AdminController extends Controller
         $oldPath = $dokumen->file_path;
 
         if ($file) {
-            $validated['file_path'] = $file->store('documents', 'public');
+            $validated['file_path'] = $this->uploadDocumentFile($file);
             $validated['file_size'] = $file->getSize();
         }
 
         $dokumen->update($validated);
 
         if ($file && ! Document::where('file_path', $oldPath)->exists()) {
-            Storage::disk('public')->delete($oldPath);
+            Storage::disk($this->activeDisk())->delete($oldPath);
         }
 
         return redirect()->route('admin.documents.index')->with('status', 'Dokumen berhasil diperbarui.');
@@ -97,10 +99,23 @@ class AdminController extends Controller
         $dokumen->delete();
 
         if (! Document::where('file_path', $path)->exists()) {
-            Storage::disk('public')->delete($path);
+            Storage::disk($this->activeDisk())->delete($path);
         }
 
         return back()->with('status', 'Dokumen berhasil dihapus.');
+    }
+
+    private function activeDisk(): string
+    {
+        return config('filesystems.default'); // 'public' di lokal, 'supabase' di production
+    }
+
+    private function uploadDocumentFile(UploadedFile $file): string
+    {
+        return Storage::disk($this->activeDisk())->putFile('documents', $file, [
+            'ContentType' => $file->getMimeType(),
+            'ContentDisposition' => 'inline',
+        ]);
     }
 
     private function documentRules(bool $fileRequired = false): array
