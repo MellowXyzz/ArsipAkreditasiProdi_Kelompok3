@@ -30,7 +30,7 @@
       <div class="mt-5 h-1 w-20 rounded-full bg-[#F8B010]"></div>
 
       <p class="mt-5 max-w-2xl font-serif text-sm leading-7 text-[#484848] md:text-base">
-        Berkas yang diizinkan: PDF, Word, Excel, atau PowerPoint.
+        Berkas yang diizinkan: PDF, Word, Excel.
         Ukuran maksimal 4,5 MB.
       </p>
     </div>

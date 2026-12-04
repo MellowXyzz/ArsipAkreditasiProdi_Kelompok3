@@ -29,7 +29,7 @@ class DocumentController extends Controller
         $ext = strtolower(pathinfo($document->file_path, PATHINFO_EXTENSION));
 
         // Render pratinjau Word, Excel, dan PowerPoint di dalam iframe
-        if (in_array($ext, ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'])) {
+        if (in_array($ext, ['doc', 'docx', 'xls', 'xlsx'])) {
             return redirect()->away(
                 'https://view.officeapps.live.com/op/embed.aspx?src=' . urlencode($publicUrl)
             );

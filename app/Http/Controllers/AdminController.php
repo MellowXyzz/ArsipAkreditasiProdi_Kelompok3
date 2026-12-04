@@ -126,7 +126,7 @@ class AdminController extends Controller
             'description' => ['nullable', 'string', 'max:5000'],
             'type' => ['required', 'string', 'max:80'],
             'year' => ['required', 'integer', 'min:1900', 'max:2100'],
-            'file' => [$fileRequired ? 'required' : 'nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx', 'extensions:pdf,doc,docx,xls,xlsx,ppt,pptx', 'max:20480'],
+            'file' => [$fileRequired ? 'required' : 'nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx', 'extensions:pdf,doc,docx,xls,xlsx', 'max:20480'],
         ];
     }
 }

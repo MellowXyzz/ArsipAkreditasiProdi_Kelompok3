@@ -5,10 +5,10 @@ return [
     'faculty' => 'Fakultas Teknik',
     'univ'    => 'Universitas Trunojoyo Madura',
     'accreditation' => [
-        'Peringkat'    => '[Peringkat]',
-        'Nomor SK'     => '[Nomor SK]',
-        'Lembaga'      => '[Lembaga akreditasi]',
-        'Masa berlaku' => '[Mulai] – [Berakhir]',
+        'Peringkat'    => '[100]',
+        'Nomor SK'     => '[12345/UN.10.1/AK/2020]',
+        'Lembaga'      => '[BAN-PT]',
+        'Masa berlaku' => '[2020] – [2026]',
     ],
     'stats' => ['lecturers' => 24, 'students' => 480],   // data contoh
     'facts' => [
